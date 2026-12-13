@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pillar 2: How Machine Learning Helps — Interactive Lab</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --border: #30363d;
+    --text: #f0f6fc;
+    --muted: #8b949e;
+    --cyan: #38bdf8;
+    --purple: #a855f7;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .container { max-width: 1050px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 { margin: 0 0 6px; font-size: 1.8rem; }
+  header p { margin: 0; color: var(--muted); }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+  .tab-btn {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { transform: translateY(-1px); border-color: var(--cyan); }
+  .tab-btn.active { background: #1c2533; border-color: var(--cyan); color: var(--cyan); }
+
+  .workspace {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 24px;
+    align-items: center;
+  }
+  @media (max-width: 780px) { .workspace { grid-template-columns: 1fr; } }
+
+  .controls { display: flex; flex-direction: column; gap: 16px; }
+  .control-group { display: flex; flex-direction: column; gap: 6px; }
+  .control-header { display: flex; justify-content: space-between; font-size: 0.92rem; }
+  .control-header span:last-child { font-family: monospace; color: var(--cyan); font-weight: bold; }
+  input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+  select {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+
+  .result-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .badge {
+    align-self: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .big-number { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.5px; }
+  .explain { color: var(--muted); font-size: 0.9rem; }
+
+  .bar-wrap {
+    height: 12px;
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .bar-fill { height: 100%; transition: width 0.3s ease, background 0.3s ease; }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Pillar 2: How Machine Learning Helps in the Real World</h1>
+    <p>Explore the 4 real-world superpowers of Machine Learning by adjusting live inputs below.</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0, this)">1. Predict Numbers (Regression)</button>
+    <button class="tab-btn" onclick="switchTab(1, this)">2. Detect Fraud (Classification)</button>
+    <button class="tab-btn" onclick="switchTab(2, this)">3. Group Users (Clustering)</button>
+    <button class="tab-btn" onclick="switchTab(3, this)">4. Recommend Content (Personalization)</button>
+  </div>
+
+  <!-- TAB 0: REGRESSION -->
+  <div id="tab-0" class="workspace">
+    <div class="controls">
+      <h2 style="margin:0; color:var(--cyan);">House Price Estimator</h2>
+      <p style="margin:0; color:var(--muted); font-size:0.92rem;">ML learns continuous trends from thousands of past sales to forecast numbers.</p>
+      <div class="control-group">
+        <div class="control-header"><span>Floor Area (sq ft)</span><span id="sqftVal">1,800 sq ft</span></div>
+        <input type="range" id="sqft" min="600" max="4500" step="100" value="1800" oninput="updateRegression()">
+      </div>
+      <div class="control-group">
+        <div class="control-header"><span>Bedrooms</span><span id="bedVal">3 beds</span></div>
+        <input type="range" id="beds" min="1" max="6" step="1" value="3" oninput="updateRegression()">
+      </div>
+      <div class="control-group">
+        <div class="control-header"><span>Neighborhood Score (1-10)</span><span id="locVal">7 / 10</span></div>
+        <input type="range" id="loc" min="1" max="10" step="1" value="7" oninput="updateRegression()">
+      </div>
+    </div>
+    <div class="result-card">
+      <span class="badge" style="background:rgba(56,189,248,0.15); color:var(--cyan);">REGRESSION OUTPUT</span>
+      <div class="big-number" id="priceOut" style="color:var(--cyan);">$485,000</div>
+      <div class="explain" id="priceExplain">Estimated market value based on learned feature weights.</div>
+    </div>
+  </div>
+
+  <!-- TAB 1: CLASSIFICATION -->
+  <div id="tab-1" class="workspace hidden">
+    <div class="controls">
+      <h2 style="margin:0; color:var(--purple);">Credit Card Fraud Radar</h2>
+      <p style="margin:0; color:var(--muted); font-size:0.92rem;">ML weighs subtle transaction signals in milliseconds to classify Safe vs. Fraud.</p>
+      <div class="control-group">
+        <div class="control-header"><span>Transaction Amount ($)</span><span id="amtVal">$120</span></div>
+        <input type="range" id="amt" min="10" max="5000" step="50" value="120" oninput="updateFraud()">
+      </div>
+      <div class="control-group">
+        <div class="control-header"><span>Distance from Home (km)</span><span id="distVal">15 km</span></div>
+        <input type="range" id="dist" min="0" max="5000" step="50" value="15" oninput="updateFraud()">
+      </div>
+      <div class="control-group">
+        <div class="control-header"><span>Transactions in Last 10 Mins</span><span id="freqVal">1</span></div>
+        <input type="range" id="freq" min="1" max="12" step="1" value="1" oninput="updateFraud()">
+      </div>
+    </div>
+    <div class="result-card">
+      <span class="badge" id="fraudBadge" style="background:rgba(34,197,94,0.15); color:var(--green);">APPROVED — SAFE</span>
+      <div class="big-number" id="fraudScore" style="color:var(--green);">8% Risk</div>
+      <div class="bar-wrap"><div class="bar-fill" id="fraudBar" style="width:8%; background:var(--green);"></div></div>
+      <div class="explain" id="fraudExplain">Normal spending pattern consistent with cardholder history.</div>
+    </div>
+  </div>
+
+  <!-- TAB 2: CLUSTERING -->
+  <div id="tab-2" class="workspace hidden">
+    <div class="controls">
+      <h2 style="margin:0; color:var(--green);">Automatic Customer Segmentation</h2>
+      <p style="margin:0; color:var(--muted); font-size:0.92rem;">Without any pre-written labels, ML groups similar behaviors into natural clusters.</p>
+      <div class="control-group">
+        <div class="control-header"><span>Monthly Visits</span><span id="visVal">14 visits</span></div>
+        <input type="range" id="visits" min="1" max="30" step="1" value="14" oninput="updateCluster()">
+      </div>
+      <div class="control-group">
+        <div class="control-header"><span>Average Basket Spend ($)</span><span id="spendVal">$85</span></div>
+        <input type="range" id="spend" min="10" max="300" step="5" value="85" oninput="updateCluster()">
+      </div>
+    </div>
+    <div class="result-card">
+      <span class="badge" style="background:rgba(34,197,94,0.15); color:var(--green);">UNSUPERVISED CLUSTER</span>
+      <div class="big-number" id="clusterName" style="color:var(--green);">Loyal Regulars</div>
+      <div class="explain" id="clusterExplain">Frequent visits with steady basket size — ideal for loyalty rewards.</div>
+    </div>
+  </div>
+
+  <!-- TAB 3: RECOMMENDATION -->
+  <div id="tab-3" class="workspace hidden">
+    <div class="controls">
+      <h2 style="margin:0; color:var(--amber);">Smart Learning Path Recommender</h2>
+      <p style="margin:0; color:var(--muted); font-size:0.92rem;">ML matches your interests against patterns from thousands of similar learners.</p>
+      <div class="control-group">
+        <label style="font-size:0.92rem;">Select What You Enjoyed Most:</label>
+        <select id="interestSelect" onchange="updateRec()">
+          <option value="llm">How LLMs Generate Tokens & Prompts</option>
+          <option value="sec">Cybersecurity & Fraud Detection</option>
+          <option value="data">Predicting Trends & Data Visuals</option>
+        </select>
+      </div>
+    </div>
+    <div class="result-card">
+      <span class="badge" style="background:rgba(245,158,11,0.15); color:var(--amber);">TOP NEXT RECOMMENDATION</span>
+      <div class="big-number" id="recTitle" style="color:var(--amber); font-size:1.5rem;">Embeddings & RAG Search</div>
+      <div class="explain" id="recExplain">92% of learners who studied Token Generation explored Vector Search & RAG next.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(idx, btn) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  for (let i = 0; i < 4; i++) {
+    document.getElementById("tab-" + i).classList.toggle("hidden", i !== idx);
+  }
+}
+
+function updateRegression() {
+  const sqft = +document.getElementById("sqft").value;
+  const beds = +document.getElementById("beds").value;
+  const loc = +document.getElementById("loc").value;
+  document.getElementById("sqftVal").textContent = sqft.toLocaleString() + " sq ft";
+  document.getElementById("bedVal").textContent = beds + (beds === 1 ? " bed" : " beds");
+  document.getElementById("locVal").textContent = loc + " / 10";
+
+  const price = Math.round((80000 + sqft * 145 + beds * 22000 + loc * 18000) / 1000) * 1000;
+  document.getElementById("priceOut").textContent = "$" + price.toLocaleString();
+}
+
+function updateFraud() {
+  const amt = +document.getElementById("amt").value;
+  const dist = +document.getElementById("dist").value;
+  const freq = +document.getElementById("freq").value;
+  document.getElementById("amtVal").textContent = "$" + amt.toLocaleString();
+  document.getElementById("distVal").textContent = dist.toLocaleString() + " km";
+  document.getElementById("freqVal").textContent = freq;
+
+  const risk = Math.min(99, Math.round((amt / 5000) * 35 + (dist / 5000) * 35 + (freq / 12) * 30));
+  const isFraud = risk >= 55;
+  const color = isFraud ? "var(--red)" : "var(--green)";
+
+  document.getElementById("fraudScore").textContent = risk + "% Risk";
+  document.getElementById("fraudScore").style.color = color;
+  document.getElementById("fraudBar").style.width = risk + "%";
+  document.getElementById("fraudBar").style.background = color;
+
+  const badge = document.getElementById("fraudBadge");
+  badge.textContent = isFraud ? "BLOCKED — HIGH FRAUD RISK" : "APPROVED — SAFE";
+  badge.style.color = color;
+  badge.style.background = isFraud ? "rgba(239,68,68,0.15)" : "rgba(34,197,94,0.15)";
+  document.getElementById("fraudExplain").textContent = isFraud
+    ? "Unusual combination of distance, amount, and rapid burst activity."
+    : "Normal spending pattern consistent with cardholder history.";
+}
+
+function updateCluster() {
+  const v = +document.getElementById("visits").value;
+  const s = +document.getElementById("spend").value;
+  document.getElementById("visVal").textContent = v + " visits";
+  document.getElementById("spendVal").textContent = "$" + s;
+
+  let name = "Casual Browsers";
+  let desc = "Occasional visits with light spend — respond well to welcome discounts.";
+  if (v >= 15 && s >= 120) {
+    name = "VIP Power Buyers";
+    desc = "High frequency and high basket value — top 10% revenue contributors.";
+  } else if (v >= 10) {
+    name = "Loyal Regulars";
+    desc = "Consistent repeat visitors with steady basket size.";
+  } else if (s >= 140) {
+    name = "Big-Ticket Shoppers";
+    desc = "Infrequent visits, but large bulk purchases per checkout.";
+  }
+  document.getElementById("clusterName").textContent = name;
+  document.getElementById("clusterExplain").textContent = desc;
+}
+
+function updateRec() {
+  const val = document.getElementById("interestSelect").value;
+  const map = {
+    llm: ["Embeddings & RAG Search", "92% of learners who studied Token Generation explored Vector Search & RAG next."],
+    sec: ["Anomaly & Intrusion Detection", "Learners interested in security often build Isolation Forest & One-Class SVM models next."],
+    data: ["Time-Series Forecasting", "Data-focused learners typically explore Regression & Forecasting pipelines next."]
+  };
+  document.getElementById("recTitle").textContent = map[val][0];
+  document.getElementById("recExplain").textContent = map[val][1];
+}
+</script>
+</body>
+</html>

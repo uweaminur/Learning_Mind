@@ -10,7 +10,7 @@ A Large Language Model (LLM) is essentially a **next-token prediction engine**. 
 ![LLM Autoregressive Token Generation Loop](./llm_token_loop.gif)
 
 ### Architecture Overview
-![LLM Token Generation Architecture Diagram](./llm_architecture.png)
+![LLM Token Generation Architecture Diagram](./image_13a1dbba.jpg)
 
 ### Logic Flowchart
 ```mermaid

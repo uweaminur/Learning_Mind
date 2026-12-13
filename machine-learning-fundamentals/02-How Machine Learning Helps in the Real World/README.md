@@ -9,6 +9,9 @@
 ### Animated Spotlight Loop
 ![How Machine Learning Helps — Animated Spotlight](./how_ml_helps.gif)
 
+### Architecture Overview
+![How Machine Learning Helps in the Real World](./how_ml_helps.png)
+
 ### Capability Map
 
 ```mermaid
@@ -47,7 +50,11 @@ Imagine a bank processing **50,000 card transactions per minute**:
 
 ## 4. Interactive Lab & Files in This Folder
 
+> **Why doesn't clicking `.html` directly on GitHub run the app?**
+> GitHub's code viewer displays `.html` files as raw source code for security. Use the **Live Interactive Sandbox** link below (powered by GitHub Pages) to run the sliders directly in your browser!
+
 * **Interactive 4-in-1 Browser Sandbox:**
-  * **Run in Browser:** [Launch Live Interactive Sandbox](https://htmlpreview.github.io/?https://github.com/uweaminur/Learning_Mind/blob/main/machine-learning-fundamentals/02-how-ml-helps/how_ml_helps_interactive.html)
-  * **Source File:** [`how_ml_helps_interactive.html`](./how_ml_helps_interactive.html) — Test live sliders for **House Price Regression**, **Credit Card Fraud Radar**, **Customer Clustering**, and **Learning Path Recommendations**.
+  * **Launch App:** [Open Live Interactive Sandbox (GitHub Pages)](https://uweaminur.github.io/Learning_Mind/machine-learning-fundamentals/02-how-ml-helps/how_ml_helps_interactive.html)
+  * **Source Code:** [`how_ml_helps_interactive.html`](./how_ml_helps_interactive.html)
+* **Architecture Infographic:** [`how_ml_helps.png`](./how_ml_helps.png) — High-resolution dark-mode capability diagram.
 * **Animated Spotlight GIF:** [`how_ml_helps.gif`](./how_ml_helps.gif) — Step-by-step animated showcase of the four capabilities.
